@@ -23,6 +23,7 @@ func _update_ball_label(ball_no: int) -> void:
 				if not check_line.empty() and not check_line.begins_with(";"):
 					texture_idx += 1
 		ball_label.text = "Texture #" + str(texture_idx)
+		ball_label.hint_tooltip = ball_label.text
 		ball_label.add_color_override("font_color", Color.white)
 		ball_label.visible = true
 		return
@@ -89,6 +90,7 @@ func _update_ball_label(ball_no: int) -> void:
 				ball_label.add_color_override("font_color", Color.white)
 			
 			ball_label.text = display_text
+			ball_label.hint_tooltip = display_text
 			ball_label.visible = true
 			return
 
@@ -107,6 +109,7 @@ func _update_ball_label(ball_no: int) -> void:
 			display_text += " to #(" + str(pb2) + "): " + str(pname2)
 			
 			ball_label.text = display_text
+			ball_label.hint_tooltip = display_text
 			ball_label.add_color_override("font_color", Color.white)
 			ball_label.visible = true
 			return
@@ -130,4 +133,5 @@ func _update_ball_label(ball_no: int) -> void:
 			name_ext = ": " + str(b_name)
 	
 	ball_label.text = "Curr Ball #" + str(ball_no) + " " + type_label + name_ext
+	ball_label.hint_tooltip = ball_label.text
 	ball_label.visible = true

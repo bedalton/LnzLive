@@ -134,12 +134,12 @@ func reset_parsed_data() -> void:
 	z_shade_slope = 100
 
 func _init(file_path: String) -> void:
-	if file_path == null:
-		return
-	
-	self.file_path = file_path
 	r.compile("[-.\\deE]+")
 	str_r.compile("[\\S]+")
+	if file_path.empty():
+		return
+
+	self.file_path = file_path
 	
 	var file: File = File.new()
 	if file.file_exists(file_path):
@@ -148,11 +148,15 @@ func _init(file_path: String) -> void:
 		print("File not found: " + file_path)
 		return
 
-	_scan_file(file)
+	_scan_lines(file)
 	_finalize_sections()
 	file.close()
 
-func _scan_file(file: File) -> void:
+func scan_text(source: String) -> void:
+	_scan_lines(VirtualFileLineReader.new(Array(source.split("\n"))))
+	_finalize_sections()
+
+func _scan_lines(reader) -> void:
 	sections_map = {}
 	var current_section: String = "Header"
 	var current_var_id: int = 0
@@ -165,8 +169,8 @@ func _scan_file(file: File) -> void:
 
 	_ensure_block(current_section, 0, 0)
 
-	while !file.eof_reached():
-		var line: String = file.get_line()
+	while not reader.eof_reached():
+		var line: String = reader.get_line()
 		var line_stripped: String = line.strip_edges()
 
 		if line_stripped.begins_with("["):
@@ -296,6 +300,9 @@ func get_next_section(file: File, section_name: String) -> bool:
 
 func set_excluded_subblocks(p_data: Dictionary) -> void:
 	excluded_subblocks = p_data
+
+func compile_source_lines(section_name: String, active_config) -> Array:
+	return compile_section(section_name, active_config)._raw_line_indices
 
 func compile_section(section_name: String, active_config) -> VirtualFileLineReader:
 	var temp_lines: Array = []

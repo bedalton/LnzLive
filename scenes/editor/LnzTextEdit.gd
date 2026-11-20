@@ -1038,6 +1038,8 @@ func _on_LnzTextEdit_gui_input(event):
 		if event.button_index == BUTTON_LEFT:
 			filter_panel.call_deferred("capture_expansion")
 	if event is InputEventKey and event.pressed:
+		if filter_panel.active and event.scancode == KEY_BACKSPACE:
+			filter_panel.restore_gap_before_caret()
 		if HotkeyManager:
 			if HotkeyManager.is_action_pressed("text_next_section"):
 				var next = _get_next_section_line_idx(cursor_get_line() + 1)
@@ -1059,7 +1061,6 @@ func _on_LnzTextEdit_gui_input(event):
 					accept_event()
 					get_tree().set_input_as_handled()
 					return
-					
 		if event.scancode == KEY_PAGEDOWN:
 			var next = _get_next_section_line_idx(cursor_get_line() + 1)
 			if next != -1:
